@@ -13,7 +13,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="fixed left-0 top-0 z-[60] h-px w-full bg-gradient-to-r from-transparent via-accent to-transparent"
+      className="fixed left-0 top-0 z-[60] h-px w-full bg-accent"
       aria-hidden
     />
   );

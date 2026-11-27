@@ -540,7 +540,7 @@ export function currentStreak(
   else return null;
 
   let count = 0;
-  let endDate = cursor.toISOString().slice(0, 10);
+  const endDate = cursor.toISOString().slice(0, 10);
   let startDate = endDate;
   while ((dayCounts.get(cursor.toISOString().slice(0, 10)) ?? 0) > 0) {
     count++;

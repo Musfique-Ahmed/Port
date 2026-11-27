@@ -45,6 +45,12 @@ next-env.d.ts
 # local tooling state (puku-cli, plan files)
 /.puku/
 
+# locally installed skills (puku-cli)
+/.puku-cli/skills/
+
+# unslop working artifacts (snapshots, audits)
+/unslop/
+
 # IDE / editor
 .vscode/
 .idea/

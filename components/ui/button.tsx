@@ -6,14 +6,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors duration-150 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
         primary:
-          "bg-foreground text-background hover:bg-foreground/90 active:scale-[0.98]",
+          "bg-foreground text-background hover:bg-foreground/90",
         accent:
-          "bg-accent text-white hover:bg-accent-fg active:scale-[0.98] shadow-glow-accent",
+          "bg-accent text-accent-ink hover:bg-accent-fg",
         ghost:
           "bg-transparent text-foreground hover:bg-foreground/[0.05] border border-hairline",
         outline:

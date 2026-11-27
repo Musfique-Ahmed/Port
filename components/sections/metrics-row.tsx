@@ -10,31 +10,21 @@ type Metric = {
 };
 
 const METRICS: Metric[] = [
-  { label: "Published Papers", value: 1, suffix: "+", caption: "IEEE conference" },
-  { label: "Shipped Projects", value: 12, suffix: "+", caption: "production & research" },
-  { label: "Scholarships", value: 2, suffix: "", caption: "merit-based awards" },
-  { label: "Leadership Roles", value: 4, suffix: "", caption: "club, events, mentorship" },
+  { label: "Published papers", value: 1, suffix: "+", caption: "IEEE conference" },
+  { label: "Shipped projects", value: 12, suffix: "+", caption: "production & research" },
+  { label: "Scholarships", value: 2, caption: "merit-based awards" },
+  { label: "Leadership roles", value: 4, caption: "club, events, mentorship" },
 ];
 
 export function MetricsRow() {
   return (
-    <section className="relative border-y border-hairline bg-surface/40">
-      <div className="container py-14 md:py-20">
-        <div className="mb-10 flex items-baseline justify-between gap-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-2">
-            By the numbers
-          </h2>
-          <span className="font-mono text-[11px] text-muted-2">
-            Draft · pending user confirmation
-          </span>
-        </div>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-4">
+    <section className="relative border-y border-hairline">
+      <div className="container py-16 md:py-20">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-4">
           {METRICS.map((m) => (
-            <div key={m.label} className="bg-surface p-6 md:p-8">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-2">
-                {m.label}
-              </div>
-              <div className="mt-3 text-4xl font-semibold tracking-tight text-white md:text-5xl">
+            <div key={m.label} className="bg-surface px-6 py-7 md:px-7 md:py-8">
+              <div className="text-[13px] text-muted-2">{m.label}</div>
+              <div className="mt-3 text-[32px] font-medium leading-none tracking-[-0.02em] tabular-nums text-foreground md:text-[38px]">
                 <AnimatedCounter
                   to={m.value}
                   decimals={m.decimals ?? 0}
@@ -42,9 +32,7 @@ export function MetricsRow() {
                   suffix={m.suffix ?? ""}
                 />
               </div>
-              {m.caption && (
-                <div className="mt-2 text-sm text-muted-1">{m.caption}</div>
-              )}
+              <div className="mt-2.5 text-[13px] text-muted-3">{m.caption}</div>
             </div>
           ))}
         </div>

@@ -22,13 +22,13 @@ export function SectionHeader({
       )}
     >
       {eyebrow && (
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-fg">
-          {eyebrow}
-        </span>
+        <span className="text-[13px] text-muted-3">{eyebrow}</span>
       )}
-      <h2 className="text-display-2 max-w-3xl">{title}</h2>
+      <h2 className="max-w-3xl text-display-2 text-foreground">{title}</h2>
       {description && (
-        <p className="max-w-2xl text-base text-muted-1 md:text-lg">{description}</p>
+        <p className="max-w-2xl text-[16px] leading-relaxed text-muted-1 md:text-[17px]">
+          {description}
+        </p>
       )}
     </div>
   );

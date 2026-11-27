@@ -6,17 +6,11 @@ import {
   Server,
   Brain,
   Eye,
-  Network,
-  Boxes,
-  LineChart,
   Wrench,
-  GitBranch,
-  Container,
-  FileSpreadsheet,
 } from "lucide-react";
 
 type Skill = { name: string; hint?: string };
-type Group = { title: string; Icon: React.ComponentType<{ className?: string }>; items: Skill[] };
+type Group = { title: string; Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>; items: Skill[] };
 
 const GROUPS: Group[] = [
   {
@@ -79,34 +73,35 @@ const GROUPS: Group[] = [
 
 export function SkillGrid() {
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative pt-20 pb-16 md:pt-28 md:pb-20">
       <div className="container">
         <SectionHeader
           eyebrow="Skills"
-          title="Tools, organized by what I use them for."
-          description="No progress bars. Just the stack, grouped honestly."
+          title="The stack, grouped by what it does"
+          description="What I reach for, and where each piece fits."
         />
 
-        <Stagger className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {GROUPS.map((g) => (
             <Item key={g.title}>
-              <FadeUp y={16}>
-                <div className="group h-full rounded-2xl border border-hairline bg-surface p-6 transition-all duration-300 hover:border-white/15 hover:bg-surface-2">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-hairline bg-surface-2 text-muted-1 transition-colors group-hover:border-accent/40 group-hover:text-accent-fg">
-                      <g.Icon className="h-4 w-4" />
-                    </span>
-                    <h3 className="text-base font-semibold text-white">{g.title}</h3>
+              <FadeUp y={12}>
+                <div className="group h-full rounded-xl border border-hairline bg-surface p-6 transition-colors duration-150 hover:bg-surface-2">
+                  <div className="flex items-center gap-2.5">
+                    <g.Icon
+                      className="h-4 w-4 shrink-0 text-muted-2 transition-colors group-hover:text-foreground"
+                      strokeWidth={1.5}
+                    />
+                    <h3 className="text-[15px] font-medium text-foreground">{g.title}</h3>
                   </div>
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-4 space-y-0">
                     {g.items.map((it) => (
                       <li
                         key={it.name}
-                        className="flex items-center justify-between gap-3 border-b border-dashed border-hairline pb-2 last:border-0 last:pb-0"
+                        className="flex items-baseline justify-between gap-4 border-b border-hairline py-2.5 last:border-0 last:pb-0"
                       >
-                        <span className="text-sm text-white">{it.name}</span>
+                        <span className="text-[14px] text-muted-1">{it.name}</span>
                         {it.hint && (
-                          <span className="font-mono text-[11px] text-muted-2">
+                          <span className="shrink-0 font-mono text-[11px] text-muted-3">
                             {it.hint}
                           </span>
                         )}

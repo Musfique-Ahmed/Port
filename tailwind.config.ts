@@ -32,6 +32,7 @@ const config: Config = {
           DEFAULT: "var(--accent)",
           fg: "var(--accent-fg)",
           dim: "var(--accent-dim)",
+          ink: "var(--accent-ink)",
         },
       },
       fontFamily: {
@@ -41,25 +42,21 @@ const config: Config = {
       },
       fontSize: {
         "display-1": ["clamp(3rem, 8vw, 7.5rem)", { lineHeight: "0.95", letterSpacing: "-0.04em", fontWeight: "600" }],
-        "display-2": ["clamp(2.25rem, 5vw, 4rem)", { lineHeight: "1.02", letterSpacing: "-0.035em", fontWeight: "600" }],
-        "display-3": ["clamp(1.5rem, 3vw, 2.25rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "600" }],
+        "display-2": ["clamp(1.75rem, 3.2vw, 2.5rem)", { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "500" }],
+        "display-3": ["clamp(1.25rem, 2vw, 1.5rem)", { lineHeight: "1.25", letterSpacing: "-0.015em", fontWeight: "500" }],
       },
       borderRadius: {
-        lg: "12px",
-        xl: "16px",
-        "2xl": "20px",
+        lg: "8px",
+        xl: "12px",
+        "2xl": "16px",
       },
       backgroundImage: {
-        "radial-fade":
-          "radial-gradient(ellipse at top, var(--hairline-strong), transparent 60%)",
         "grid-light":
           "linear-gradient(to right, var(--hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--hairline) 1px, transparent 1px)",
-        "accent-grad":
-          "linear-gradient(135deg, var(--accent) 0%, var(--accent-fg) 100%)",
       },
       boxShadow: {
-        "glow-accent": "0 0 0 1px var(--accent-ring), 0 8px 30px -8px var(--accent-shadow)",
         "card-hover": "0 20px 50px -20px var(--shadow-card)",
+        "edge-top": "inset 0 1px 0 rgba(255,255,255,0.06)",
       },
       keyframes: {
         "fade-in": {
@@ -74,23 +71,11 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
-        "shimmer": {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
-        "meteor": {
-          "0%": { transform: "translate(0,0) rotate(215deg)", opacity: "0" },
-          "10%": { opacity: "1" },
-          "90%": { opacity: "1" },
-          "100%": { transform: "translate(-1200px, 1200px) rotate(215deg)", opacity: "0" },
-        },
       },
       animation: {
         "fade-in": "fade-in 0.5s ease-out",
         "blink": "blink 1.1s steps(1) infinite",
         "marquee": "marquee 40s linear infinite",
-        "shimmer": "shimmer 6s linear infinite",
-        "meteor": "meteor 8s linear infinite",
       },
       transitionTimingFunction: {
         smooth: "cubic-bezier(0.22, 1, 0.36, 1)",

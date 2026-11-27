@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Providers } from "@/components/providers";
-import { FloatingDock } from "@/components/chrome/floating-dock";
 import { CommandHost } from "@/components/chrome/command-store";
 import { ScrollProgress } from "@/components/chrome/scroll-progress";
 import { BackToTop } from "@/components/chrome/back-to-top";
 import { Cursor } from "@/components/chrome/cursor";
-import { LoadingScreen } from "@/components/chrome/loading";
 import { ThemeToggle } from "@/components/chrome/theme-toggle";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -120,7 +119,6 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <Providers>
-          <LoadingScreen />
           <ScrollProgress />
           <Cursor />
           <a
@@ -129,32 +127,38 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 md:px-8">
-            <div className="pointer-events-auto flex items-center gap-2">
-              <a href="/" className="flex items-center gap-2">
-                <span className="inline-block h-2 w-2 rounded-full bg-accent shadow-glow-accent" />
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-1">
-                  {site.shortName}
-                </span>
-              </a>
-            </div>
-            <div className="pointer-events-auto flex items-center gap-2">
-              <nav className="hidden items-center gap-1 rounded-full border border-hairline bg-surface/70 px-1.5 py-1 backdrop-blur-md md:flex">
-                <a href="/projects" className="rounded-full px-3 py-1.5 text-xs text-muted-1 transition-colors hover:bg-white/5 hover:text-white">Projects</a>
-                <a href="/research" className="rounded-full px-3 py-1.5 text-xs text-muted-1 transition-colors hover:bg-white/5 hover:text-white">Research</a>
-                <a href="/blog" className="rounded-full px-3 py-1.5 text-xs text-muted-1 transition-colors hover:bg-white/5 hover:text-white">Writing</a>
-                <a href="/resume" className="rounded-full px-3 py-1.5 text-xs text-muted-1 transition-colors hover:bg-white/5 hover:text-white">Résumé</a>
-              </nav>
-              <ThemeToggle />
+          <header className="pointer-events-none fixed inset-x-0 top-0 z-30">
+            {/* A soft fade so content scrolling under the bar never collides
+                with the nav type. Pointer-events stay off the backdrop. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[var(--bg)] via-[var(--bg)] to-transparent"
+            />
+            <div className="pointer-events-auto relative flex items-center justify-between px-5 py-4 md:px-8">
+              <div className="flex items-center gap-2">
+                <Link href="/" className="flex items-center gap-2.5" aria-label={site.name}>
+                  <span className="inline-block h-2 w-2 rounded-[2px] bg-accent" />
+                  <span className="font-mono text-[13px] text-muted-1">
+                    {site.shortName}
+                  </span>
+                </Link>
+              </div>
+              <div className="flex items-center gap-1">
+                <nav className="hidden items-center gap-1 md:flex">
+                  <Link href="/projects" className="rounded-md px-3 py-2 text-sm text-muted-1 transition-colors hover:bg-foreground/[0.05] hover:text-foreground">Projects</Link>
+                  <Link href="/research" className="rounded-md px-3 py-2 text-sm text-muted-1 transition-colors hover:bg-foreground/[0.05] hover:text-foreground">Research</Link>
+                  <Link href="/blog" className="rounded-md px-3 py-2 text-sm text-muted-1 transition-colors hover:bg-foreground/[0.05] hover:text-foreground">Writing</Link>
+                  <Link href="/resume" className="rounded-md px-3 py-2 text-sm text-muted-1 transition-colors hover:bg-foreground/[0.05] hover:text-foreground">Résumé</Link>
+                </nav>
+                <ThemeToggle />
+              </div>
             </div>
           </header>
           <main id="main" className="relative min-h-screen pb-32">
             {children}
           </main>
-          <FloatingDock />
           <CommandHost />
           <BackToTop />
-          <div className="noise" aria-hidden />
         </Providers>
       </body>
     </html>

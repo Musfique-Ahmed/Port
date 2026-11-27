@@ -46,7 +46,7 @@ export default function ResumePage() {
               <a className="text-accent-fg underline" href={`mailto:${site.email}`}>
                 {site.email}
               </a>{" "}
-              and I'll send the latest version.
+              and I&apos;ll send the latest version.
             </p>
           </div>
           <div className="rounded-2xl border border-hairline bg-surface p-8">

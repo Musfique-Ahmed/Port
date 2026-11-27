@@ -15,6 +15,7 @@ import { FadeUp, Stagger, Item } from "@/components/motion/reveal";
 import { SectionHeader } from "./section-header";
 import { Github, Star, GitFork, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 // Force this section to render at request time with 1-hour revalidation.
 export const revalidate = 3600;
@@ -67,15 +68,17 @@ function HeatmapGrid({
   grid: ReturnType<typeof buildHeatmapGrid>;
 }) {
   return (
-    <div className="flex w-full gap-[3px]">
+    <div className="flex w-full gap-1">
       {grid.map((col, i) => (
-        <div key={i} className="flex min-w-0 flex-1 flex-col gap-[3px]">
+        <div key={i} className="flex min-w-0 flex-1 flex-col gap-1">
           {col.map((cell) => (
             <div
               key={cell.date}
               title={`${cell.date} · ${cell.count} commit${cell.count === 1 ? "" : "s"}`}
-              className="aspect-square w-full rounded-sm transition-colors"
-              style={{ backgroundColor: HEATMAP_LEVEL_BG[cell.level] }}
+              className={cn(
+                "aspect-square w-full rounded-[2px] transition-colors duration-150",
+                HEATMAP_LEVEL_CLASS[cell.level]
+              )}
             />
           ))}
         </div>
@@ -84,15 +87,16 @@ function HeatmapGrid({
   );
 }
 
-// GitHub's own contribution-graph palette (dark mode). Used directly so
-// the heatmap matches the reference exactly. These are GitHub's published
-// dark-mode hex values from their primer/css repo.
-const HEATMAP_LEVEL_BG: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: "#161B22", // empty — matches GitHub dark bg
-  1: "#033A16", // muted green
-  2: "#196C2E", // medium green
-  3: "#2EA043", // bright green
-  4: "#39D353", // vivid green (most active)
+// The contribution calendar is the one bright object on the page. The steps
+// are the same green as the accent, from an empty cell that sits just above
+// the card surface to the one day that is genuinely lit. The colours live in
+// CSS variables so the light theme gets its own ramp rather than a black grid.
+const HEATMAP_LEVEL_CLASS: Record<0 | 1 | 2 | 3 | 4, string> = {
+  0: "bg-[var(--heat-0)]", // empty — one step above the card surface
+  1: "bg-[var(--heat-1)]", // faint
+  2: "bg-[var(--heat-2)]", // present
+  3: "bg-[var(--heat-3)]", // strong
+  4: "bg-[var(--heat-4)]", // the lit cell
 };
 
 async function HeatmapBlock() {
@@ -142,79 +146,62 @@ async function HeatmapBlock() {
   });
 
   return (
-    <div className="rounded-2xl border border-hairline bg-surface p-6 md:p-7">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-hairline bg-surface-2 text-muted-1">
-            <Github className="h-4 w-4" />
-          </span>
-          <div>
-            <div className="text-sm font-semibold text-white">Currently shipping</div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-muted-2">
-              Last 12 months · public activity
-            </div>
-          </div>
+    <div className="rounded-xl border border-hairline bg-surface p-6 md:p-7">
+      <div className="flex items-end justify-between gap-6">
+        <div>
+          <h3 className="text-[15px] font-medium text-foreground">Contribution calendar</h3>
+          <p className="mt-1 text-[13px] text-muted-3">
+            Last 12 months of public commits
+          </p>
         </div>
-        <div className="text-right">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-muted-2">
-            Last year
-          </div>
-          <div className="text-2xl font-semibold tracking-tight text-white">
+        <div className="shrink-0 text-right">
+          <div className="font-mono text-[28px] leading-none tabular-nums text-accent">
             {yearTotal !== null ? yearTotal.toLocaleString() : "—"}
           </div>
-          <div className="mt-0.5 font-mono text-[10px] text-muted-2">
-            contributions
+          <div className="mt-1.5 text-[12px] text-muted-3">
+            contributions, last year
           </div>
         </div>
       </div>
 
       <div className="mt-6">
-        <div>
-          {/* Month labels: rendered as a flex row of equal-width columns
-              matching the heatmap below. Each column header spans its
-              week column; if multiple weeks belong to the same month,
-              only the first prints the label. */}
-          <div className="mb-2 ml-9 flex items-end">
-            {monthLabels.map((m, i) => (
-              <div
-                key={i}
-                className="flex-1 text-[10px] font-mono uppercase tracking-wider text-muted-2"
-              >
-                {m.firstInMonth ? m.label : "\u00a0"}
-              </div>
-            ))}
-          </div>
-          <div className="flex gap-3">
-            {/* Day labels */}
-            <div className="flex shrink-0 flex-col gap-[3px] pt-[1px] font-mono text-[10px] uppercase text-muted-2">
-              <span className="h-[11px]">Mon</span>
-              <span className="h-[11px]" />
-              <span className="h-[11px]">Wed</span>
-              <span className="h-[11px]" />
-              <span className="h-[11px]">Fri</span>
-              <span className="h-[11px]" />
-              <span className="h-[11px]" />
+        {/* Month labels: one flex column per week, matching the heatmap
+            cells below so each label sits over the week it names. */}
+        <div className="mb-2 ml-10 flex items-end">
+          {monthLabels.map((m, i) => (
+            <div key={i} className="flex-1 font-mono text-[10px] text-muted-3">
+              {m.firstInMonth ? m.label : "\u00a0"}
             </div>
-            <HeatmapGrid grid={grid} />
+          ))}
+        </div>
+        <div className="flex gap-3">
+          {/* Day labels */}
+          <div className="flex shrink-0 flex-col gap-1 font-mono text-[10px] text-muted-3">
+            <span className="h-3">Mon</span>
+            <span className="h-3" />
+            <span className="h-3">Wed</span>
+            <span className="h-3" />
+            <span className="h-3">Fri</span>
+            <span className="h-3" />
           </div>
-          {/* Legend */}
-          <div className="mt-4 flex items-center justify-end gap-[3px] font-mono text-[10px] uppercase tracking-wider text-muted-2">
-            <span className="mr-1.5">Less</span>
-            {([0, 1, 2, 3, 4] as const).map((l) => (
-              <span
-                key={l}
-                className="h-[11px] w-[11px] rounded-sm"
-                style={{ backgroundColor: HEATMAP_LEVEL_BG[l] }}
-              />
-            ))}
-            <span className="ml-1.5">More</span>
-          </div>
+          <HeatmapGrid grid={grid} />
+        </div>
+        {/* Legend */}
+        <div className="mt-4 flex items-center justify-end gap-1 text-[11px] text-muted-3">
+          <span className="mr-1.5">Fewer</span>
+          {([0, 1, 2, 3, 4] as const).map((l) => (
+            <span
+              key={l}
+              className={cn("h-3 w-3 rounded-[2px]", HEATMAP_LEVEL_CLASS[l])}
+            />
+          ))}
+          <span className="ml-1.5">More</span>
         </div>
       </div>
 
       {!hasActivity && (
-        <p className="mt-4 rounded-lg border border-dashed border-hairline bg-surface-2 px-3 py-2 text-xs text-muted-1">
-          Couldn't read the contributions graph right now. Visit{" "}
+        <p className="mt-4 rounded-lg border border-hairline bg-surface-2 px-3 py-2.5 text-[13px] text-muted-1">
+          Couldn&apos;t read the contributions graph right now. Visit{" "}
           <a
             href="https://github.com/Musfique-Ahmed"
             target="_blank"
@@ -227,14 +214,14 @@ async function HeatmapBlock() {
         </p>
       )}
 
-      <div className="mt-5 flex items-center justify-between border-t border-hairline pt-4">
-        <p className="text-xs text-muted-1">
+      <div className="mt-5 border-t border-hairline pt-4">
+        <p className="text-[12px] text-muted-3">
           Pulled live from{" "}
           <a
             href="https://github.com/Musfique-Ahmed"
             target="_blank"
             rel="noreferrer"
-            className="text-accent-fg underline-offset-4 hover:underline"
+            className="text-muted-1 underline-offset-4 hover:text-foreground hover:underline"
           >
             github.com/Musfique-Ahmed
           </a>{" "}
@@ -269,16 +256,14 @@ function ProfileStrip({
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {tiles.map((t) => (
         <div
           key={t.label}
-          className="rounded-2xl border border-hairline bg-surface px-4 py-3"
+          className="rounded-xl border border-hairline bg-surface px-4 py-4"
         >
-          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-2">
-            {t.label}
-          </div>
-          <div className="mt-1 text-xl font-semibold tracking-tight text-white">
+          <div className="text-[12px] text-muted-3">{t.label}</div>
+          <div className="mt-1.5 font-mono text-[20px] leading-none tabular-nums text-foreground">
             {t.value}
           </div>
         </div>
@@ -293,39 +278,37 @@ function RepoCard({ repo }: { repo: GitHubRepo }) {
       href={repo.html_url}
       target="_blank"
       rel="noreferrer"
-      className="group flex h-full flex-col rounded-2xl border border-hairline bg-surface p-5 transition-all duration-200 hover:border-white/20 hover:bg-surface-2"
+      className="group flex h-full flex-col rounded-xl border border-hairline bg-surface p-5 transition-colors duration-150 hover:bg-surface-2"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <Github className="h-3.5 w-3.5 shrink-0 text-muted-2" />
-            <span className="truncate font-mono text-xs text-white">
-              {repo.name}
-            </span>
-          </div>
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <Github className="h-4 w-4 shrink-0 text-muted-3" strokeWidth={1.5} />
+          <span className="truncate font-mono text-[13px] text-foreground">
+            {repo.name}
+          </span>
         </div>
-        <ExternalLink className="h-3.5 w-3.5 text-muted-2 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+        <ExternalLink className="h-4 w-4 shrink-0 text-muted-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
       </div>
-      <p className="mt-3 line-clamp-3 min-h-[3.6em] text-xs text-muted-1">
-        {repo.description || "No description provided."}
+      <p className="mt-3 line-clamp-3 min-h-[3.6em] text-[13px] leading-relaxed text-muted-1">
+        {repo.description || "No description yet."}
       </p>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
-        <div className="flex items-center gap-1.5 text-xs text-muted-1">
+        <div className="flex items-center gap-2 text-[13px] text-muted-1">
           <LanguageDot lang={repo.language} />
           <span>{repo.language ?? "—"}</span>
         </div>
-        <div className="flex items-center gap-3 font-mono text-[11px] text-muted-2">
+        <div className="flex items-center gap-3 font-mono text-[11px] tabular-nums text-muted-3">
           <span className="flex items-center gap-1">
-            <Star className="h-3 w-3" />
+            <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
             {repo.stargazers_count}
           </span>
           <span className="flex items-center gap-1">
-            <GitFork className="h-3 w-3" />
+            <GitFork className="h-3.5 w-3.5" strokeWidth={1.5} />
             {repo.forks_count}
           </span>
         </div>
       </div>
-      <div className="mt-3 border-t border-dashed border-hairline pt-3 font-mono text-[10px] uppercase tracking-wider text-muted-2">
+      <div className="mt-3 border-t border-hairline pt-3 text-[12px] text-muted-3">
         Updated {fmtRelative(repo.pushed_at)}
       </div>
     </Link>
@@ -334,13 +317,12 @@ function RepoCard({ repo }: { repo: GitHubRepo }) {
 
 export async function GitHubActivity() {
   // Server component fetches in parallel.
-  const [profile, repos, graph, statsCounts, scraped, allTimeCommits] =
+  const [profile, repos, graph, statsCounts, allTimeCommits] =
     await Promise.all([
       getProfile(),
       getRecentRepos(6),
       fetchContributionGraphQL(),
       fetchContributionCountsViaApi(),
-      scrapeContributionLevels(),
       fetchAllTimeCommits(),
     ]);
 
@@ -356,13 +338,13 @@ export async function GitHubActivity() {
     (statsCounts ? totalCommits(statsCounts) : null);
 
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative pt-20 pb-16 md:pt-28 md:pb-20">
       <div className="container">
         <FadeUp>
           <SectionHeader
             eyebrow="Open source"
-            title="GitHub Activity"
-            description="A snapshot of my open-source contributions, coding consistency, and development activity."
+            title="What I ship in public"
+            description="Live from the GitHub API — refreshed hourly."
           />
         </FadeUp>
 
@@ -378,22 +360,20 @@ export async function GitHubActivity() {
 
         {/* Contribution heatmap — server-rendered from canonical GitHub
             data (GraphQL when a token is present, else HTML scrape). */}
-        <FadeUp className="mt-6">
+        <FadeUp className="mt-5">
           <HeatmapBlock />
         </FadeUp>
 
-        <div className="mt-12">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-2">
-              Recent projects
-            </h3>
+        <div className="mt-14">
+          <div className="mb-6 flex items-baseline justify-between gap-4">
+            <h3 className="text-[15px] font-medium text-foreground">Recent repositories</h3>
             <a
               href="https://github.com/Musfique-Ahmed?tab=repositories"
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-[11px] text-muted-2 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="text-[13px] text-muted-1 underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
-              Browse all →
+              All repositories
             </a>
           </div>
           <Stagger>
@@ -407,13 +387,13 @@ export async function GitHubActivity() {
                   </Item>
                 ))
               ) : (
-                <div className="col-span-full flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-hairline p-10 text-center">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-2">
+                <div className="col-span-full flex flex-col items-center justify-center gap-3 rounded-xl border border-hairline p-10 text-center">
+                  <div className="text-[13px] text-muted-2">
                     GitHub API rate-limited
                   </div>
-                  <p className="max-w-sm text-sm text-muted-1">
+                  <p className="max-w-sm text-[14px] leading-relaxed text-muted-1">
                     The unauthenticated GitHub API allows 60 requests/hour.
-                    Add a <code className="font-mono text-xs text-accent-fg">GITHUB_TOKEN</code> env
+                    Add a <code className="font-mono text-[13px] text-accent-fg">GITHUB_TOKEN</code> env
                     var (a classic PAT with no scopes is enough) to lift this
                     to 5,000/hour.
                   </p>
@@ -421,9 +401,9 @@ export async function GitHubActivity() {
                     href="https://github.com/Musfique-Ahmed?tab=repositories"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-accent-fg underline-offset-4 hover:underline"
+                    className="text-[13px] text-accent-fg underline-offset-4 hover:underline"
                   >
-                    View all repositories on GitHub →
+                    All repositories on GitHub
                   </a>
                 </div>
               )}

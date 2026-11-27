@@ -172,14 +172,14 @@ export function CommandMenu({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="top-[15%] max-w-2xl gap-0 p-0 overflow-hidden">
         <div className="flex items-center gap-3 border-b border-hairline px-4 py-3">
-          <Search className="h-4 w-4 text-muted-2" />
+          <Search className="h-4 w-4 shrink-0 text-muted-2" />
           <input
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
-            placeholder="Search projects, sections, posts…"
-            className="w-full bg-transparent text-sm text-white placeholder:text-muted-2 focus:outline-none"
+            placeholder="Search"
+            className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-3 focus:outline-none"
           />
           <kbd className="hidden rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted-2 sm:inline">
             ESC
@@ -193,7 +193,7 @@ export function CommandMenu({
           )}
           {groups.map(([group, items]) => (
             <div key={group} className="mb-1">
-              <div className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-2">
+              <div className="px-3 py-1.5 text-[12px] text-muted-3">
                 {group}
               </div>
               <ul>
@@ -207,15 +207,15 @@ export function CommandMenu({
                         onMouseEnter={() => setActive(globalIdx)}
                         onClick={() => onOpenChange(false)}
                         className={cn(
-                          "flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
-                          isActive ? "bg-white/[0.06] text-white" : "text-muted-1"
+                          "flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition-colors",
+                          isActive ? "bg-foreground/[0.06] text-foreground" : "text-muted-1"
                         )}
                       >
                         <span className="flex items-center gap-3">
-                          <it.Icon className="h-4 w-4 text-muted-1" />
+                          <it.Icon className="h-4 w-4 shrink-0 text-muted-2" />
                           {it.label}
                         </span>
-                        {isActive && <ArrowRight className="h-3.5 w-3.5 text-muted-1" />}
+                        {isActive && <ArrowRight className="h-4 w-4 text-muted-2" />}
                       </Link>
                     </li>
                   );
@@ -224,14 +224,14 @@ export function CommandMenu({
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between border-t border-hairline bg-surface-2 px-4 py-2 font-mono text-[10px] text-muted-2">
-          <span>
-            <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5">↑↓</kbd>{" "}
+        <div className="flex items-center justify-between border-t border-hairline bg-surface-2 px-4 py-2 text-[12px] text-muted-3">
+          <span className="flex items-center gap-1.5">
+            <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[10px]">↑↓</kbd>
             navigate
-            <span className="mx-2">·</span>
-            <kbd className="rounded border border-hairline bg-surface px-1.5 py-0.5">↵</kbd> open
+            <kbd className="ml-2 rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[10px]">↵</kbd>
+            open
           </span>
-          <span>Built with ⌘K</span>
+          <span>⌘K</span>
         </div>
       </DialogContent>
     </Dialog>

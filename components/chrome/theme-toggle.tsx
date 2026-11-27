@@ -17,7 +17,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
       className={
-        "group relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface/70 text-white backdrop-blur-md transition-colors hover:bg-surface " +
+        "group relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-1 transition-colors hover:bg-foreground/[0.05] hover:text-foreground " +
         (className ?? "")
       }
     >

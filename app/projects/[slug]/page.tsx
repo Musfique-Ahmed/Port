@@ -289,7 +289,7 @@ export default async function ProjectDetail({
                     Like this work?
                   </div>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-white md:text-2xl">
-                    Let's build something together.
+                    Let&apos;s build something together.
                   </h3>
                 </div>
                 <Magnetic strength={0.2}>

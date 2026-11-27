@@ -2,46 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Neutral ramp — "ink": a signal lab at night. Every surface, border and
+   text role comes from this one ramp, tinted very slightly cool so the
+   surfaces never read as a colour of their own. */
 :root {
-  --bg: #09090b;
-  --surface: #111113;
-  --surface-2: #161618;
-  --inset: #0a0a0c;
-  --text: #ffffff;
-  --muted-1: #d4d4d8;
-  --muted-2: #a1a1aa;
-  --muted-3: #71717a;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.06);
-  --accent: #10b981;
-  --accent-fg: #34d399;
-  --accent-dim: rgba(16, 185, 129, 0.12);
-  --accent-ring: rgba(16, 185, 129, 0.25);
-  --accent-shadow: rgba(16, 185, 129, 0.35);
-  --shadow-card: rgba(0, 0, 0, 0.7);
-  --noise-opacity: 0.04;
-  --glow-soft: rgba(16, 185, 129, 0.20);
+  --bg: #0a0b0d;
+  --surface: #101216;
+  --surface-2: #16181d;
+  --inset: #08090b;
+  --text: #eef0f3;
+  --muted-1: #a7adb8;
+  --muted-2: #7b828f;
+  --muted-3: #5a6069;
+  --hairline: rgba(238, 240, 243, 0.08);
+  --hairline-strong: rgba(238, 240, 243, 0.05);
+  /* Phosphor green. The one accent. Used for the primary action, the
+     live reading, and the one figure that matters. */
+  --accent: #34d399;
+  --accent-fg: #6ee7b7;
+  --accent-dim: rgba(52, 211, 153, 0.12);
+  --accent-ring: rgba(52, 211, 153, 0.35);
+  --accent-ink: #06251a;
+  --shadow-card: rgba(0, 0, 0, 0.6);
+  --noise-opacity: 0.025;
+  /* Contribution heatmap steps. Level 0 is an empty cell that sits one
+     step above the card surface; level 4 is the one genuinely lit day. */
+  --heat-0: #16181d;
+  --heat-1: #12452f;
+  --heat-2: #1d7350;
+  --heat-3: #28a06c;
+  --heat-4: #34d399;
 }
 
 .light {
-  --bg: #fafafa;
+  --bg: #f7f8f9;
   --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --inset: #0a0a0c;
-  --text: #09090b;
-  --muted-1: #27272a;
-  --muted-2: #52525b;
-  --muted-3: #71717a;
-  --hairline: rgba(0, 0, 0, 0.08);
-  --hairline-strong: rgba(0, 0, 0, 0.04);
-  --accent: #059669;
-  --accent-fg: #047857;
-  --accent-dim: rgba(5, 150, 105, 0.10);
-  --accent-ring: rgba(5, 150, 105, 0.25);
-  --accent-shadow: rgba(5, 150, 105, 0.25);
-  --shadow-card: rgba(0, 0, 0, 0.08);
-  --noise-opacity: 0.03;
-  --glow-soft: rgba(5, 150, 105, 0.18);
+  --surface-2: #eef0f2;
+  --inset: #f7f8f9;
+  --text: #101216;
+  --muted-1: #4a515c;
+  --muted-2: #6b727e;
+  --muted-3: #8b929d;
+  --hairline: rgba(16, 18, 22, 0.10);
+  --hairline-strong: rgba(16, 18, 22, 0.06);
+  --accent: #047857;
+  --accent-fg: #065f46;
+  --accent-dim: rgba(4, 120, 87, 0.10);
+  --accent-ring: rgba(4, 120, 87, 0.30);
+  --accent-ink: #ffffff;
+  --shadow-card: rgba(16, 18, 22, 0.10);
+  --noise-opacity: 0.02;
+  /* In light mode the empty cell is a soft grey wash, and the lit steps
+     run from a pale green to the full accent. */
+  --heat-0: #e4e8ea;
+  --heat-1: #b7e8d3;
+  --heat-2: #6ddbae;
+  --heat-3: #22b981;
+  --heat-4: #047857;
 }
 
 * {
@@ -77,13 +94,13 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(238, 240, 243, 0.12);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(238, 240, 243, 0.22);
   background-clip: padding-box;
   border: 2px solid transparent;
 }
@@ -172,29 +189,26 @@ code {
   --tw-ring-offset-color: var(--bg);
 }
 
-.noise-strong {
-  opacity: 0.08;
-}
-
-/* Grid background */
+/* Grid background — a faint ruled field, faded out before it reaches
+   the content so it never competes with it. */
 .grid-bg {
   background-image: linear-gradient(
       to right,
-      rgba(255, 255, 255, 0.04) 1px,
+      rgba(238, 240, 243, 0.035) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 80%);
+    linear-gradient(to bottom, rgba(238, 240, 243, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 25%, black 20%, transparent 78%);
 }
 
 .light .grid-bg {
   background-image: linear-gradient(
       to right,
-      rgba(0, 0, 0, 0.05) 1px,
+      rgba(16, 18, 22, 0.04) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    linear-gradient(to bottom, rgba(16, 18, 22, 0.04) 1px, transparent 1px);
 }
 
 /* Hairline divider */
