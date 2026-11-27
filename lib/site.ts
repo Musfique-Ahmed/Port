@@ -16,7 +16,13 @@ export const site = {
     "https://drive.google.com/file/d/1bD7Kn-yR6dHsU51TPCXcq6HTK-6d3iAn/view?usp=sharing",
   description:
     "AI Engineer, Data Scientist, and Researcher building production ML systems, publishing peer-reviewed work, and leading developer communities.",
-  url: "https://musfique-ahmed.github.io/portfolio/",
+  // The canonical origin. Drives metadataBase, canonical tags, Open Graph
+  // URLs, robots.txt and every sitemap entry — so it must match the domain
+  // the site is actually served from. Override with NEXT_PUBLIC_SITE_URL.
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://musfique-ahmed.github.io/portfolio/").replace(
+    /\/$/,
+    ""
+  ),
   ogImage: "/og.png",
 } as const;
 
